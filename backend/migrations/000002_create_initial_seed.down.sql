@@ -1,0 +1,10 @@
+DELETE FROM project_image;
+DELETE FROM project_stack;
+DELETE FROM user_project;
+DELETE FROM user_experience;
+DELETE FROM user_skills;
+DELETE FROM social_media;
+DELETE FROM skills;
+DELETE FROM stack;
+DELETE FROM users;
+DELETE FROM admin;
