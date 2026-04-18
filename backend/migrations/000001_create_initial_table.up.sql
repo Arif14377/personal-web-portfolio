@@ -11,18 +11,20 @@ CREATE TABLE IF NOT EXISTS admin (
 -- USERS
 CREATE TABLE IF NOT EXISTS users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    name TEXT NOT NULL,
-    occupation TEXT,
+    full_name TEXT NOT NULL,
+    role TEXT,
     resume TEXT,
     whatsapp TEXT,
-    competence TEXT
+    self_summary TEXT,
+    competence TEXT,
+    photo_profile TEXT
 );
 
 -- SOCIAL MEDIA
 CREATE TABLE IF NOT EXISTS social_media (
     id SERIAL PRIMARY KEY,
     user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-    name TEXT NOT NULL,
+    platform TEXT NOT NULL,
     link TEXT NOT NULL
 );
 
@@ -45,6 +47,7 @@ CREATE TABLE IF NOT EXISTS user_experience (
     id SERIAL PRIMARY KEY,
     user_id UUID REFERENCES users(id) ON DELETE CASCADE,
     company TEXT NOT NULL,
+    job_position VARCHAR(50),
     join_date DATE,
     leave_date DATE,
     job_desc TEXT
@@ -59,11 +62,11 @@ CREATE TABLE IF NOT EXISTS user_project (
     summary TEXT,
     issue TEXT,
     solution TEXT,
-    link_projects TEXT
+    link_project TEXT
 );
 
 -- STACK
-CREATE TABLE IF NOT EXISTS stack (
+CREATE TABLE IF NOT EXISTS stacks (
     id SERIAL PRIMARY KEY,
     stack TEXT NOT NULL UNIQUE
 );
@@ -72,13 +75,13 @@ CREATE TABLE IF NOT EXISTS stack (
 CREATE TABLE IF NOT EXISTS project_stack (
     id SERIAL PRIMARY KEY,
     project_id INT REFERENCES user_project(id) ON DELETE CASCADE,
-    stack_id INT REFERENCES stack(id) ON DELETE CASCADE,
+    stack_id INT REFERENCES stacks(id) ON DELETE CASCADE,
     UNIQUE(project_id, stack_id)
 );
 
 -- PROJECT IMAGE
-CREATE TABLE IF NOT EXISTS project_image (
+CREATE TABLE IF NOT EXISTS project_images (
     id SERIAL PRIMARY KEY,
     project_id INT REFERENCES user_project(id) ON DELETE CASCADE,
-    path TEXT NOT NULL
+    project_image TEXT NOT NULL
 );

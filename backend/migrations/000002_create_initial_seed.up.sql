@@ -3,18 +3,19 @@ INSERT INTO admin (email, password)
 VALUES ('arifrahman14377@gmail.com', '123456');
 
 -- USERS (UUID)
-INSERT INTO users (id, name, occupation, resume, whatsapp, competence)
+INSERT INTO users (id, full_name, role, resume, whatsapp, self_summary, competence)
 VALUES (
     '11111111-1111-1111-1111-111111111111',
     'Arif Rahman',
     'Fullstack Developer',
+    'https://drive.google.com/file/d/1p0iX_Hb5knD2N0ouEIjtsFxyhI1W1xre/view',
+    'https://wa.me/6282114715378',
     'Fullstack Web Developer dengan pengalaman membangun aplikasi web modern menggunakan React dan Go (Golang). Ahli dalam mengembangkan RESTful APIs, sistem autentikasi, dan aplikasi berbasis database menggunakan PostgreSQL dan Redis.',
-    '+6282114715378',
     'Saya memiliki pengalaman luas dalam pengembangan web fullstack, dari membangun arsitektur backend yang solid hingga antarmuka pengguna yang intuitif dan responsif.'
 );
 
 -- SOCIAL MEDIA
-INSERT INTO social_media (user_id, name, link) VALUES
+INSERT INTO social_media (user_id, platform, link) VALUES
 ('11111111-1111-1111-1111-111111111111', 'github', 'https://www.github.com/Arif14377');
 
 -- SKILLS
@@ -60,13 +61,13 @@ INSERT INTO user_skills (user_id, skill_id) VALUES
 ('11111111-1111-1111-1111-111111111111', 10);
 
 -- EXPERIENCE
-INSERT INTO user_experience (user_id, company, join_date, leave_date, job_desc) VALUES
-('11111111-1111-1111-1111-111111111111', 'Koda', '2025-12-25', '2026-04-16', 'Membangun aplikasi web Ecommerce Coffee Shop menggunakan React, Go, Postgres, dan Redis.'),
-('11111111-1111-1111-1111-111111111111', 'Koda', '2025-12-25', '2026-04-16', 'Migrasi backend aplikasi web Ecommerce Coffee Shop dari Golang ke Node.js Express secara interchangeable.'),
-('11111111-1111-1111-1111-111111111111', 'Koda', '2025-12-25', '2026-04-16', 'Membangun aplikasi URL Shortener menggunakan React, Go, Postgres, dan Redis.');
+INSERT INTO user_experience (user_id, company, job_position, join_date, leave_date, job_desc) VALUES
+('11111111-1111-1111-1111-111111111111', 'Koda', 'Fullstack Developer', '2025-12-25', '2026-04-16', 'Membangun aplikasi web Ecommerce Coffee Shop menggunakan React, Go, Postgres, dan Redis.'),
+('11111111-1111-1111-1111-111111111111', 'Koda', 'Fullstack Developer', '2025-12-25', '2026-04-16', 'Migrasi backend aplikasi web Ecommerce Coffee Shop dari Golang ke Node.js Express secara interchangeable.'),
+('11111111-1111-1111-1111-111111111111', 'Koda', 'Fullstack Developer', '2025-12-25', '2026-04-16', 'Membangun aplikasi URL Shortener menggunakan React, Go, Postgres, dan Redis.');
 
 -- PROJECT (ID AUTO SERIAL)
-INSERT INTO user_project (user_id, project_title, category, summary, issue, solution, link_projects) VALUES
+INSERT INTO user_project (user_id, project_title, category, summary, issue, solution, link_project) VALUES
 (
     '11111111-1111-1111-1111-111111111111',
     'Coffee Shop',
@@ -87,7 +88,7 @@ INSERT INTO user_project (user_id, project_title, category, summary, issue, solu
 );
 
 -- STACK
-INSERT INTO stack (stack) VALUES
+INSERT INTO stacks (stack) VALUES
 ('React'),
 ('Redux'),
 ('Tailwind CSS'),
@@ -117,7 +118,7 @@ INSERT INTO project_stack (project_id, stack_id) VALUES
 (2, 8);
 
 -- PROJECT IMAGES
-INSERT INTO project_image (project_id, path) VALUES
+INSERT INTO project_images (project_id, project_image) VALUES
 (1, '/images/coffee1.png'),
 (1, '/images/coffee2.png'),
 (1, '/images/coffee3.png'),
